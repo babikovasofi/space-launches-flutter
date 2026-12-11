@@ -6,6 +6,8 @@ class SettingsStorage {
 
   final SharedPreferencesWithCache? _preferences;
 
+  Future<void> _pending = Future<void>.value();
+
   static const String _themeModeKey = 'theme_mode';
   static const String _localeKey = 'locale';
 
@@ -45,22 +47,31 @@ class SettingsStorage {
     }
   }
 
-  Future<void> setThemeMode(ThemeMode themeMode) async {
+  Future<void> setThemeMode(ThemeMode themeMode) => _write(() async {
+    final preferences = _preferences;
+    if (preferences == null) return;
     try {
-      await _preferences?.setString(
+      await preferences.setString(
         _themeModeKey,
         themeMode == ThemeMode.dark ? 'dark' : 'light',
       );
     } catch (_) {
       return;
     }
-  }
+  });
 
-  Future<void> setLocale(Locale locale) async {
+  Future<void> setLocale(Locale locale) => _write(() async {
+    final preferences = _preferences;
+    if (preferences == null) return;
     try {
-      await _preferences?.setString(_localeKey, locale.languageCode);
+      await preferences.setString(_localeKey, locale.languageCode);
     } catch (_) {
       return;
     }
+  });
+
+  Future<void> _write(Future<void> Function() action) {
+    _pending = _pending.then((_) => action());
+    return _pending;
   }
 }

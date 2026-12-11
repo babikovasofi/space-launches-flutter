@@ -61,6 +61,8 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory build/web
 
 Откройте http://127.0.0.1:8080 один раз онлайн, чтобы service worker закешировал оболочку приложения. Затем в DevTools включите Network → Offline и нажмите F5: приложение должно открыться, а каталог — показать сохранённые данные.
 
+Для проверки ошибки без сохранённого кэша очищайте только Local Storage (DevTools → Application → Local Storage → Clear), но не «Clear site data»: очистка данных сайта удаляет и Cache Storage service worker'а, после чего офлайн-оболочка приложения вообще не загрузится.
+
 Экспорт избранного на экране «Избранное»: браузер скачивает JSON-файл, на macOS файл сохраняется в `~/Downloads/space_launches_favorites.json`, а путь показывается в сообщении.
 
 Проверка ключей локализации:

@@ -24,7 +24,7 @@ class FavoritesCubit extends Cubit<FavoritesState> {
   bool contains(String id) => state.items.any((item) => item.id == id);
 
   Future<bool> toggle(LaunchModel launch) async {
-    if (!state.canChange) return false;
+    if (!state.canChange) return true;
     final old = state.items;
     final next = contains(launch.id)
         ? [

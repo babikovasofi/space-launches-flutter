@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:space_launches/common/locale/locale_cubit.dart';
 import 'package:space_launches/common/navigation/app_router.dart';
 import 'package:space_launches/common/network/dio_client.dart';
@@ -9,7 +8,6 @@ import 'package:space_launches/common/theme/app_theme.dart';
 import 'package:space_launches/common/theme/theme_cubit.dart';
 import 'package:space_launches/features/launch/data/api/launch_api.dart';
 import 'package:space_launches/features/launch/data/data_sources/i_local_launch_data_source.dart';
-import 'package:space_launches/features/launch/data/data_sources/local_launch_data_source.dart';
 import 'package:space_launches/features/launch/data/data_sources/network_launch_data_source.dart';
 import 'package:space_launches/features/launch/data/favorites_repository.dart';
 import 'package:space_launches/features/launch/data/launch_repository.dart';
@@ -21,14 +19,15 @@ import 'package:space_launches/features/launch/presentation/bloc/list/launch_lis
 import 'package:space_launches/l10n/app_localizations.dart';
 
 class App extends StatelessWidget {
-  const App({super.key, required this.settings});
+  const App({super.key, required this.settings, required this.localDataSource});
 
   final SettingsStorage settings;
+  final ILocalLaunchDataSource localDataSource;
 
   @override
   Widget build(BuildContext context) {
     return RepositoryProvider<ILocalLaunchDataSource>(
-      create: (_) => LocalLaunchDataSource(SharedPreferencesAsync()),
+      create: (_) => localDataSource,
       child: RepositoryProvider<ILaunchRepository>(
         create: (context) => LaunchRepository(
           NetworkLaunchDataSource(LaunchApi(DioClient.create())),
