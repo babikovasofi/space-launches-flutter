@@ -8,15 +8,23 @@ import 'package:space_launches/features/launch/presentation/view/widgets/rocket_
 import 'package:space_launches/features/launch/presentation/view/widgets/status_chip.dart';
 
 class LaunchCard extends StatelessWidget {
-  const LaunchCard({super.key, required this.launch});
+  const LaunchCard({
+    super.key,
+    required this.launch,
+    this.trailing,
+    this.onTap,
+  });
 
   final LaunchModel launch;
+  final Widget? trailing;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final trailing = this.trailing;
     return CardSurface(
-      onTap: () => context.push(AppRoutes.launch(launch.id)),
+      onTap: onTap ?? () => context.push(AppRoutes.launch(launch.id)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -52,6 +60,7 @@ class LaunchCard extends StatelessWidget {
               ],
             ),
           ),
+          if (trailing != null) ...[const SizedBox(width: 8), trailing],
         ],
       ),
     );

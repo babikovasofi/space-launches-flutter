@@ -18,12 +18,14 @@ final class LaunchListLoaded extends LaunchListState {
     required this.hasMore,
     this.isLoadingMore = false,
     this.loadMoreError,
+    this.fromCache = false,
   });
 
   final List<LaunchModel> items;
   final bool hasMore;
   final bool isLoadingMore;
   final LoadException? loadMoreError;
+  final bool fromCache;
 }
 
 final class LaunchListFailure extends LaunchListState {

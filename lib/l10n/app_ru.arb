@@ -2,6 +2,7 @@
   "@@locale": "ru",
   "appTitle": "Космические запуски",
   "actionToggleTheme": "Сменить тему",
+  "actionToggleLanguage": "Сменить язык",
   "actionClearSearch": "Очистить поиск",
   "searchHint": "Поиск по названию",
   "searchNotFound": "По запросу «{query}» ничего не найдено",
@@ -42,5 +43,32 @@
   "errorNotFound": "Такой записи нет",
   "errorServer": "Ошибка сервера",
   "errorBadResponse": "Сервер прислал непонятный ответ",
-  "actionRetry": "Повторить"
+  "actionRetry": "Повторить",
+  "actionOpenFavorites": "Избранное",
+  "actionAddFavorite": "Добавить в избранное",
+  "actionRemoveFavorite": "Убрать из избранного",
+  "favoritesEmpty": "В избранном пока пусто. Нажмите звезду на странице запуска",
+  "favoritesSaveFailed": "Не удалось сохранить избранное",
+  "favoritesLoadFailed": "Не удалось прочитать избранное",
+  "cacheBanner": "Нет связи с сервером. Показаны сохранённые данные",
+  "selectLaunchHint": "Выберите запуск в списке",
+  "actionExportFavorites": "Экспортировать избранное",
+  "exportSavedTo": "Файл сохранён: {path}",
+  "@exportSavedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "exportDownloaded": "Файл отдан браузеру на скачивание",
+  "exportNotSupported": "На этой платформе экспорт файла недоступен",
+  "exportFailed": "Не удалось сохранить файл: {reason}",
+  "@exportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
 }

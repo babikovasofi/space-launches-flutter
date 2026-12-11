@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:space_launches/common/navigation/app_router.dart';
 import 'package:space_launches/common/widgets/app_scaffold.dart';
 import 'package:space_launches/common/widgets/load_error_view.dart';
 import 'package:space_launches/features/launch/presentation/bloc/list/launch_list_bloc.dart';
 import 'package:space_launches/features/launch/presentation/bloc/list/launch_list_event.dart';
 import 'package:space_launches/features/launch/presentation/bloc/list/launch_list_state.dart';
+import 'package:space_launches/features/launch/presentation/view/widgets/cache_banner.dart';
 import 'package:space_launches/features/launch/presentation/view/widgets/launch_card.dart';
 import 'package:space_launches/features/launch/presentation/view/widgets/search_field.dart';
 import 'package:space_launches/l10n/app_localizations.dart';
@@ -14,7 +17,15 @@ class LaunchListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return AppScaffold(
+      actions: [
+        IconButton(
+          onPressed: () => context.push(AppRoutes.favorites),
+          tooltip: l10n.actionOpenFavorites,
+          icon: const Icon(Icons.star),
+        ),
+      ],
       body: Column(
         children: [
           Padding(
@@ -24,6 +35,11 @@ class LaunchListScreen extends StatelessWidget {
                 LaunchListQueryChanged(query),
               ),
             ),
+          ),
+          BlocSelector<LaunchListBloc, LaunchListState, bool>(
+            selector: (state) => state is LaunchListLoaded && state.fromCache,
+            builder: (context, fromCache) =>
+                fromCache ? const CacheBanner() : const SizedBox.shrink(),
           ),
           Expanded(
             child: BlocBuilder<LaunchListBloc, LaunchListState>(
@@ -41,13 +57,9 @@ class LaunchListScreen extends StatelessWidget {
                 ),
                 LaunchListLoaded(:final items, :final query)
                     when items.isEmpty && query.isNotEmpty =>
-                  Center(
-                    child: Text(
-                      AppLocalizations.of(context).searchNotFound(query),
-                    ),
-                  ),
+                  Center(child: Text(l10n.searchNotFound(query))),
                 LaunchListLoaded(:final items) when items.isEmpty => Center(
-                  child: Text(AppLocalizations.of(context).listEmpty),
+                  child: Text(l10n.listEmpty),
                 ),
                 final LaunchListLoaded loaded => _LaunchListView(state: loaded),
               },
@@ -110,7 +122,11 @@ class _LaunchListViewState extends State<_LaunchListView> {
               : LoadErrorView(error: error, onRetry: _retryNextPage);
         }
         final launch = state.items[index];
-        return LaunchCard(key: ValueKey(launch.id), launch: launch);
+        return LaunchCard(
+          key: ValueKey(launch.id),
+          launch: launch,
+          onTap: () => context.go(AppRoutes.launch(launch.id)),
+        );
       },
     );
   }

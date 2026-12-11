@@ -2,6 +2,7 @@
   "@@locale": "en",
   "appTitle": "Space launches",
   "actionToggleTheme": "Toggle theme",
+  "actionToggleLanguage": "Toggle language",
   "actionClearSearch": "Clear search",
   "searchHint": "Search by name",
   "searchNotFound": "Nothing found for «{query}»",
@@ -42,5 +43,32 @@
   "errorNotFound": "No such record",
   "errorServer": "Server error",
   "errorBadResponse": "The server sent an unexpected response",
-  "actionRetry": "Retry"
+  "actionRetry": "Retry",
+  "actionOpenFavorites": "Favorites",
+  "actionAddFavorite": "Add to favorites",
+  "actionRemoveFavorite": "Remove from favorites",
+  "favoritesEmpty": "No favorites yet. Tap the star on a launch page",
+  "favoritesSaveFailed": "Failed to save favorites",
+  "favoritesLoadFailed": "Failed to load favorites",
+  "cacheBanner": "No connection to the server. Saved data is shown",
+  "selectLaunchHint": "Select a launch from the list",
+  "actionExportFavorites": "Export favorites",
+  "exportSavedTo": "File saved: {path}",
+  "@exportSavedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "exportDownloaded": "File handed to the browser for download",
+  "exportNotSupported": "File export is not available on this platform",
+  "exportFailed": "Failed to save the file: {reason}",
+  "@exportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
 }

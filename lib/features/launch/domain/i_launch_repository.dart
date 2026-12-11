@@ -1,14 +1,15 @@
 import 'package:space_launches/features/launch/domain/agency_model.dart';
 import 'package:space_launches/features/launch/domain/launch_model.dart';
+import 'package:space_launches/features/launch/domain/launch_page_model.dart';
 import 'package:space_launches/features/launch/domain/pad_model.dart';
 
 abstract interface class ILaunchRepository {
-  Future<List<LaunchModel>> getLaunches({
+  Future<LaunchPageModel> getLaunches({
     required int offset,
     required int limit,
   });
 
-  Future<List<LaunchModel>> searchLaunches(
+  Future<LaunchPageModel> searchLaunches(
     String query, {
     required int offset,
     required int limit,

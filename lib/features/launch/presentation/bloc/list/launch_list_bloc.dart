@@ -2,7 +2,7 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:space_launches/common/network/load_exception.dart';
 import 'package:space_launches/features/launch/domain/i_launch_repository.dart';
-import 'package:space_launches/features/launch/domain/launch_model.dart';
+import 'package:space_launches/features/launch/domain/launch_page_model.dart';
 import 'package:space_launches/features/launch/presentation/bloc/list/launch_list_event.dart';
 import 'package:space_launches/features/launch/presentation/bloc/list/launch_list_state.dart';
 
@@ -27,12 +27,13 @@ class LaunchListBloc extends Bloc<LaunchListEvent, LaunchListState> {
     };
     emit(LaunchListLoading(query: query));
     try {
-      final items = await _fetch(query, offset: 0);
+      final page = await _fetch(query, offset: 0);
       emit(
         LaunchListLoaded(
           query: query,
-          items: items,
-          hasMore: items.length == _pageSize,
+          items: page.items,
+          hasMore: page.items.length == _pageSize,
+          fromCache: page.fromCache,
         ),
       );
     } on LoadException catch (error) {
@@ -58,16 +59,18 @@ class LaunchListBloc extends Bloc<LaunchListEvent, LaunchListState> {
       items: current.items,
       hasMore: true,
       isLoadingMore: true,
+      fromCache: current.fromCache,
     );
     emit(loading);
     try {
-      final next = await _fetch(current.query, offset: current.items.length);
+      final page = await _fetch(current.query, offset: current.items.length);
       if (state != loading) return;
       emit(
         LaunchListLoaded(
           query: current.query,
-          items: [...current.items, ...next],
-          hasMore: next.length == _pageSize,
+          items: [...current.items, ...page.items],
+          hasMore: page.items.length == _pageSize,
+          fromCache: current.fromCache || page.fromCache,
         ),
       );
     } on LoadException catch (error) {
@@ -78,12 +81,13 @@ class LaunchListBloc extends Bloc<LaunchListEvent, LaunchListState> {
           items: current.items,
           hasMore: true,
           loadMoreError: error,
+          fromCache: current.fromCache,
         ),
       );
     }
   }
 
-  Future<List<LaunchModel>> _fetch(String query, {required int offset}) =>
+  Future<LaunchPageModel> _fetch(String query, {required int offset}) =>
       query.isEmpty
       ? _repository.getLaunches(offset: offset, limit: _pageSize)
       : _repository.searchLaunches(query, offset: offset, limit: _pageSize);
