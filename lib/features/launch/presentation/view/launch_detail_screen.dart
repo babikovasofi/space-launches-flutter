@@ -13,6 +13,7 @@ import 'package:space_launches/features/launch/presentation/bloc/detail/launch_d
 import 'package:space_launches/features/launch/presentation/utils/launch_format.dart';
 import 'package:space_launches/features/launch/presentation/view/widgets/card_surface.dart';
 import 'package:space_launches/features/launch/presentation/view/widgets/fact_row.dart';
+import 'package:space_launches/features/launch/presentation/view/widgets/favorite_button.dart';
 import 'package:space_launches/features/launch/presentation/view/widgets/link_row.dart';
 import 'package:space_launches/features/launch/presentation/view/widgets/rocket_image.dart';
 import 'package:space_launches/features/launch/presentation/view/widgets/status_chip.dart';
@@ -29,6 +30,16 @@ class LaunchDetailScreen extends StatelessWidget {
       create: (context) =>
           LaunchDetailCubit(context.read<ILaunchRepository>())..load(id),
       child: AppScaffold(
+        actions: [
+          BlocBuilder<LaunchDetailCubit, LaunchDetailState>(
+            builder: (context, state) => switch (state) {
+              LaunchDetailLoaded(:final launch) => FavoriteButton(
+                launch: launch,
+              ),
+              _ => const SizedBox.shrink(),
+            },
+          ),
+        ],
         body: BlocBuilder<LaunchDetailCubit, LaunchDetailState>(
           builder: (context, state) => switch (state) {
             LaunchDetailLoading() => const Center(
@@ -143,7 +154,9 @@ class _DetailContent extends StatelessWidget {
                         label: l10n.agencyLaunchesTotal,
                         value: agency.totalLaunchCount.toString(),
                       ),
-                onTap: () => context.push(AppRoutes.agency(launch.provider.id)),
+                onTap: () => context.push(
+                  AppRoutes.agency(launch.id, launch.provider.id),
+                ),
               ),
               LinkRow(
                 label: l10n.detailPad,
@@ -154,7 +167,8 @@ class _DetailContent extends StatelessWidget {
                         label: l10n.padLaunchesTotal,
                         value: pad.totalLaunchCount.toString(),
                       ),
-                onTap: () => context.push(AppRoutes.pad(launch.pad.id)),
+                onTap: () =>
+                    context.push(AppRoutes.pad(launch.id, launch.pad.id)),
               ),
             ],
           ),
