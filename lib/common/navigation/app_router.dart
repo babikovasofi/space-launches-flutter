@@ -56,9 +56,11 @@ abstract final class AppRouter {
                   },
                   routes: [
                     GoRoute(
-                      path: 'agency/:id',
+                      path: 'agency/:agencyId',
                       pageBuilder: (context, state) {
-                        final id = int.tryParse(state.pathParameters['id']!);
+                        final id = int.tryParse(
+                          state.pathParameters['agencyId']!,
+                        );
                         return _page(
                           state,
                           id == null
@@ -68,9 +70,11 @@ abstract final class AppRouter {
                       },
                     ),
                     GoRoute(
-                      path: 'pad/:id',
+                      path: 'pad/:padId',
                       pageBuilder: (context, state) {
-                        final id = int.tryParse(state.pathParameters['id']!);
+                        final id = int.tryParse(
+                          state.pathParameters['padId']!,
+                        );
                         return _page(
                           state,
                           id == null
